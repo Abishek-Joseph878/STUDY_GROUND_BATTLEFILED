@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyGround: Battlefield</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="lobby.css">
+
+</head>
+
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  <div>Entering battlefield...</div>
+</div>
+
+<!-- ===== FULLSCREEN GATE ===== -->
+<div id="gate">
+  <div class="gate-box">
+    <h2>STUDYGROUND: BATTLEFIELD</h2>
+    <p>Tap to enter CodeZone Lobby</p>
+    <button id="enterLobby">ENTER LOBBY</button>
+  </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar" id="topBar">
+  <div class="currency-container">
+
+    <div class="currency-item">
+      <div class="currency-icon">🪙</div>
+      <div class="currency-value" id="coins">0</div>
+      <div class="currency-add">+</div>
+    </div>
+
+    <div class="currency-item">
+      <div class="currency-icon">💎</div>
+      <div class="currency-value" id="gems">0</div>
+      <div class="currency-add">+</div>
+    </div>
+
+    <div class="currency-item">
+      <div class="currency-icon">⚡</div>
+      <div class="currency-value" id="energy">0</div>
+    </div>
+
+  </div>
+
+  <div class="profile-section">
+    <div class="level-badge">
+      ⭐ <span id="level">0</span>
+    </div>
+    <div class="username" id="username"></div>
+    <div class="profile-avatar" id="avatar"></div>
+  </div>
+</div>
+
+<!-- FLOAT BUTTONS -->
+<button class="float-btn" id="openSidebarBtn">☰ Menu</button>
+<button class="float-btn" id="openFriendsBtn">👥 Friends</button>
+
+<!-- ===== LOBBY ===== -->
+<div class="lobby" id="lobby">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="title">CODEZONE</div>
+
+    <div class="sidebar-item active" data-section="lobby">Lobby</div>
+    <div class="sidebar-item" data-section="profile">Profile</div>
+    <div class="sidebar-item" data-section="analytics">Analytics</div>
+    <div class="sidebar-item" data-section="leaderboard">Leaderboard</div>
+    <div class="sidebar-item" data-section="challenges">Challenges</div>
+    <div class="sidebar-item" data-section="settings">Settings</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="header">
+      <div>
+        <div class="title">STUDYGROUND: BATTLEFIELD</div>
+        <div class="small-muted">Competitive coding arena</div>
+      </div>
+    </div>
+
+    <!-- CHARACTER -->
+    <section class="character-panel">
+      <div class="panel-title">Operator</div>
+
+      <div class="character">
+        <iframe
+          title="Operator"
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          src="https://sketchfab.com/models/0fda28d637324d5694493bd2e0d6d071/embed?autospin=0.2&autostart=1&ui_theme=dark&ui_controls=0&ui_hint=0&camera=0&dnt=1">
+        </iframe>
+      </div>
+
+      <div class="character-label">Code Operative</div>
+    </section>
+
+    <!-- MAP SELECT -->
+    <section class="panel">
+      <div class="panel-title">Select Arena</div>
+
+      <div class="maps">
+
+        <div class="map-card active" data-mode="campaign">
+          <div class="map-info">
+            <div class="map-title">DSA Campaign</div>
+            <div class="map-desc">Ranked progression</div>
+          </div>
+        </div>
+
+        <div class="map-card" data-mode="duel">
+          <div class="map-info">
+            <div class="map-title">Code Duel</div>
+            <div class="map-desc">1v1 competitive</div>
+          </div>
+        </div>
+
+        <div class="map-card" data-mode="practice">
+          <div class="map-info">
+            <div class="map-title">Practice Lab</div>
+            <div class="map-desc">Unranked sandbox</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MATCH BAR -->
+    <section class="match-bar">
+      <div class="small-muted">
+        Arena: <strong id="modeText">DSA Campaign</strong>
+      </div>
+
+      <button class="start-match" id="startBtn">
+        START MATCH
+      </button>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== FRIEND PANEL ===== -->
+<div class="slide-panel" id="friendsPanel">
+  <div class="panel-head">
+    <span>Friends</span>
+    <span id="closeFriends">✖</span>
+  </div>
+
+  <button id="showAddPopup" class="start-match" style="width:100%;">
+    + Add Friend
+  </button>
+
+  <div id="friendList" style="margin-top:15px;"></div>
+</div>
+
+<!-- ===== FRIEND POPUP ===== -->
+<div class="popup" id="friendPopup">
+  <div class="popup-box">
+    <div class="panel-head">
+      <span>Add Friend</span>
+      <span id="closePopup">✖</span>
+    </div>
+
+    <input type="text" placeholder="Friend name" id="friendName" />
+    <div class="row">
+      <button class="btn-secondary wide" id="closePopup2">Cancel</button>
+      <button class="start-match wide" id="saveFriend">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="lobby.js"></script>
+</body>
+</html>

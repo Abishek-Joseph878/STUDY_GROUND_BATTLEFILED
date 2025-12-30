@@ -1,0 +1,202 @@
+:root{
+  --accent:#68c3a3;
+  --gold:#fbbf24;
+  --bg1:#020817;
+  --bg2:#050b1f;
+  --panel:#0b1228;
+  --border:rgba(255,255,255,0.08);
+  --muted:#9fb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Inter, system-ui, sans-serif;
+  color:#eef;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+
+  background:
+    radial-gradient(circle at 70% 30%, rgba(104,195,163,0.15), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(80,120,255,0.12), transparent 50%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 65%);
+}
+
+/* ===== HEADER ===== */
+.header{
+  text-align:center;
+  margin-top:40px;
+}
+
+.game-title{
+  font-family: Orbitron, sans-serif;
+  font-size:2.4rem;
+  background:linear-gradient(135deg,var(--accent),#4a9d7f);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.game-subtitle{
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* ===== FORM CARD ===== */
+.main-wrapper{
+  margin-top:30px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+.Reg-form{
+  background:linear-gradient(180deg,var(--panel),#080f26);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px;
+  width:420px;
+  box-shadow:0 0 20px rgba(0,0,0,.5);
+  transition:transform .2s, border-color .2s;
+}
+
+.Reg-form:hover{
+  transform:translateY(-2px);
+  border-color:rgba(104,195,163,0.3);
+}
+
+.Reg-form-title{
+  font-family:Orbitron, sans-serif;
+  color:var(--accent);
+  margin-bottom:18px;
+  text-align:center;
+  font-size:1.3rem;
+}
+
+/* ===== INPUTS ===== */
+.form-group{
+  margin-bottom:14px;
+}
+
+label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+input,
+select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.05);
+  color:#fff;
+  font-size:0.95rem;
+  transition:all .2s;
+}
+
+input::placeholder{
+  color:#9aa;
+}
+
+input:focus,
+select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 12px rgba(104,195,163,0.35);
+}
+
+/* ===== TWO COLUMN ===== */
+.two-column{
+  display:flex;
+  gap:10px;
+}
+
+.two-column .form-group{
+  flex:1;
+}
+
+/* ===== BUTTON ===== */
+.btn-primary{
+  width:100%;
+  padding:14px;
+  border-radius:999px;
+  border:none;
+  font-weight:900;
+  font-size:1rem;
+  cursor:pointer;
+
+  background:linear-gradient(135deg,var(--accent),#4a9d7f);
+  color:#020817;
+
+  transition:all .2s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-primary::before{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:0;
+  height:0;
+  border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  transform:translate(-50%,-50%);
+  transition:width .6s,height .6s;
+}
+
+.btn-primary:hover::before{
+  width:300px;
+  height:300px;
+}
+
+.btn-primary:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 25px rgba(104,195,163,0.6);
+}
+
+.btn-primary:active{
+  transform:scale(.97);
+}
+
+/* ===== FOOTER LINKS ===== */
+.form-footer{
+  margin-top:14px;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+}
+
+.form-footer a{
+  color:#cfe;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.form-footer a:hover{
+  color:var(--accent);
+  text-decoration:underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .Reg-form{
+    width:92%;
+  }
+
+  .two-column{
+    flex-direction:column;
+  }
+}

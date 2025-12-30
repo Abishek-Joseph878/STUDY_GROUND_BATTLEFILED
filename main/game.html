@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>StudyGround — CodeWar v1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.14/ace.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#68c3a3;
+  --danger:#ff4444;
+  --bg:#020817;
+  --panel:#0f1630;
+  --border:rgba(255,255,255,.08);
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(104,195,163,.15),transparent 40%),
+    linear-gradient(135deg,var(--bg),#070b1f 70%);
+  color:#eef;
+  font-family:Inter,system-ui,sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+.title{
+  font-family:Orbitron,sans-serif;
+  font-weight:900;
+}
+
+.panel{
+  background:linear-gradient(180deg,var(--panel),#080c22);
+  border-radius:16px;
+  border:1px solid var(--border);
+  padding:16px;
+}
+
+.editor{
+  height:380px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+
+.time-bar{
+  height:14px;
+  border-radius:999px;
+  background:#111;
+  overflow:hidden;
+}
+.time-fill{
+  height:100%;
+  background:linear-gradient(90deg,#68c3a3,#4a9d7f);
+  transition:width .3s;
+}
+.enemy-fill{
+  background:linear-gradient(90deg,#ff4444,#aa0000);
+}
+
+.log{
+  max-height:180px;
+  overflow:auto;
+  font-size:.9rem;
+  background:rgba(255,255,255,.03);
+  padding:8px;
+  border-radius:8px;
+}
+
+.toast{
+  position:fixed;
+  top:24px;
+  right:24px;
+  background:#111;
+  padding:14px 20px;
+  border-radius:12px;
+  font-weight:800;
+  z-index:9999;
+  animation:slide .3s;
+}
+@keyframes slide{
+  from{transform:translateX(120px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+.fog{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,transparent 25%,rgba(0,0,0,.9));
+  z-index:10;
+}
+.invert{ filter:invert(1) hue-rotate(180deg); }
+.shake{ animation:shake .4s; }
+@keyframes shake{
+  20%{transform:translate(-6px,6px)}
+  40%{transform:translate(6px,-6px)}
+  60%{transform:translate(-4px,4px)}
+  80%{transform:translate(4px,-4px)}
+}
+
+.meme-lock{
+  position:fixed;
+  inset:0;
+  background:black;
+  z-index:99999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid p-3">
+
+<!-- LOBBY HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="title fs-4">STUDYGROUND : CODEWAR</div>
+    <div class="small text-success">⚔️ Time is the only currency</div>
+  </div>
+  <div class="text-end">
+    <div class="small">Rank</div>
+    <div id="rankLabel" class="fw-bold text-warning">Bronze Techie</div>
+  </div>
+</div>
+
+<div class="row g-3">
+
+<!-- LEFT HUD -->
+<div class="col-lg-3">
+  <div class="panel mb-3">
+    <div class="fw-bold mb-1">YOUR TEAM ⏱️</div>
+    <div id="teamTimeText">15:00</div>
+    <div class="time-bar mb-2">
+      <div id="teamTimeBar" class="time-fill" style="width:100%"></div>
+    </div>
+
+    <div class="fw-bold mb-1 text-danger">ENEMY ⏱️</div>
+    <div id="enemyTimeText">15:00</div>
+    <div class="time-bar">
+      <div id="enemyTimeBar" class="time-fill enemy-fill" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="fw-bold mb-2">SABOTAGES 😈</div>
+    <button class="btn btn-outline-light w-100 mb-1" onclick="useSab('fog',10)">Fog (10s)</button>
+    <button class="btn btn-outline-light w-100 mb-1" onclick="useSab('invert',15)">Invert (15s)</button>
+    <button class="btn btn-outline-light w-100 mb-1" onclick="useSab('shake',8)">Shake (8s)</button>
+    <button class="btn btn-outline-danger w-100" onclick="useSab('meme',60)">💀 MEME NUKE (60s)</button>
+  </div>
+</div>
+
+<!-- CENTER GAME -->
+<div class="col-lg-6 position-relative" id="battlefield">
+  <div class="panel mb-2">
+    <div class="fw-bold" id="qTitle">Waiting in Lobby</div>
+    <div class="small text-muted" id="qDesc">Press ENTER WAR</div>
+  </div>
+
+  <div class="editor mb-2">
+    <div id="editor" style="width:100%;height:100%"></div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-success" onclick="runCode()">RUN</button>
+    <button class="btn btn-warning" onclick="submitCode()">SUBMIT</button>
+    <button class="btn btn-primary ms-auto" onclick="startWar()">ENTER WAR</button>
+  </div>
+</div>
+
+<!-- RIGHT FEED -->
+<div class="col-lg-3">
+  <div class="panel">
+    <div class="fw-bold mb-2">KILL FEED</div>
+    <div id="log" class="log"></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ================= GAME STATE ================= */
+let teamTime=900, enemyTime=900, wins=0;
+
+const RANKS=[
+"Bronze Techie","Silver Debugger","Gold Architect","Platinum Engineer",
+"Shadow Coder","Elite Exploiter","Cyber Overlord","Hacker Legend"
+];
+
+const QUESTIONS=[
+{t:"Reverse String",d:"Reverse a string"},
+{t:"Palindrome Check",d:"Check if string is palindrome"},
+{t:"Two Sum",d:"Return indices of sum"}
+];
+
+let editor=ace.edit("editor");
+editor.setTheme("ace/theme/monokai");
+editor.session.setMode("ace/mode/javascript");
+editor.setValue("// Code like your life depends on it",-1);
+
+/* ================= UI ================= */
+function format(t){return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+function updateBars(){
+  teamTimeBar.style.width=(teamTime/900*100)+"%";
+  enemyTimeBar.style.width=(enemyTime/900*100)+"%";
+  teamTimeText.textContent=format(teamTime);
+  enemyTimeText.textContent=format(enemyTime);
+}
+function toast(msg){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+function log(msg){
+  logEl.innerHTML=`<div>⚔️ ${msg}</div>`+logEl.innerHTML;
+}
+
+/* ================= FLOW ================= */
+function startWar(){
+  const q=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];
+  qTitle.textContent=q.t;
+  qDesc.textContent=q.d;
+  log("War started");
+}
+function runCode(){
+  enemyTime=Math.max(0,enemyTime-10);
+  toast("🔥 HIT! Enemy -10s");
+  log("Run successful");
+  checkEnd();
+}
+function submitCode(){
+  enemyTime=Math.max(0,enemyTime-20);
+  toast("💥 FINISHER!");
+  log("Wave cleared");
+  checkEnd();
+}
+function useSab(type,cost){
+  if(teamTime<cost){toast("⏱️ Not enough time");return;}
+  teamTime-=cost;
+  toast("😈 SAVAGE");
+  log("Sabotage: "+type);
+  if(type==="fog"){
+    const f=document.createElement("div");
+    f.className="fog"; battlefield.appendChild(f);
+    setTimeout(()=>f.remove(),4000);
+  }
+  if(type==="invert"){
+    editor.container.classList.add("invert");
+    setTimeout(()=>editor.container.classList.remove("invert"),4000);
+  }
+  if(type==="shake"){
+    battlefield.classList.add("shake");
+    setTimeout(()=>battlefield.classList.remove("shake"),400);
+  }
+  if(type==="meme"){
+    const m=document.createElement("div");
+    m.className="meme-lock";
+    m.innerHTML=`<h1>💀 MEME NUKE 💀</h1>
+    <video autoplay muted><source src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+    <p>You chose violence 😈</p>`;
+    document.body.appendChild(m);
+    setTimeout(()=>m.remove(),120000);
+  }
+  updateBars();
+}
+function checkEnd(){
+  updateBars();
+  if(enemyTime<=0){
+    wins++;
+    rankLabel.textContent=RANKS[Math.min(wins,RANKS.length-1)];
+    toast("🏆 VICTORY");
+    log("Enemy defeated");
+    enemyTime=900; teamTime=900;
+  }
+  if(teamTime<=0){
+    toast("💀 DEFEAT");
+    log("You lost the war");
+    enemyTime=900; teamTime=900;
+  }
+}
+
+/* INIT */
+updateBars();
+log("Ready. Enter War.");
+</script>
+</body>
+</html>

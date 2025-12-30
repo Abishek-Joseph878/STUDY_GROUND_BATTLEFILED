@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StudyGround:CodeZone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="game-title">StudyGround:CodeZone</h1>
+        <p class="game-subtitle">Sign in to enter the battlefield</p>
+    </header>
+
+    <main class="main-wrapper">
+        <section class="login-form">
+            <h2 class="login-title"> Login</h2>
+
+            <form action="LOBBY.html" method="get">
+               <div class="two-column">
+  <div class="form-group">
+    <label for="Email">Email</label>
+    <input id="Email" type="text" placeholder="username" required>
+  </div>
+
+  <div class="form-group">
+    <label for="Email-domain">Domain</label>
+    <select id="Email-domain" required>
+      <option value="" disabled selected>Select domain</option>
+      <option value="@karunya.edu"> @karunya.edu</option>
+      <option value="@karunya.edu.in"> @karunya.edu.in</option>
+    </select>
+  </div>
+
+</div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-primary">LOGIN</button>
+
+                <div class="form-footer">
+                    <a href="#">Forgot password?</a>
+                    <span>•</span>
+                    <a href="Registration.html">Create new account</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
